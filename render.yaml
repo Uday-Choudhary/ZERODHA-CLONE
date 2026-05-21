@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: zerodha-clone-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URL
+        sync: false        # Set this in the Render dashboard — never commit secrets
+      - key: TOKEN_KEY
+        sync: false        # Set this in the Render dashboard
+      - key: ALLOWED_ORIGINS
+        sync: false        # Comma-separated list of your Vercel frontend URLs

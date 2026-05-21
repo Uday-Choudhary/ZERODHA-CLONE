@@ -28,10 +28,9 @@ function SignUp() {
   };
 
   const redirectToDashboard = () => {
-    // Small delay so user sees the success message briefly
-    setTimeout(() => {
-      window.location.href = DASHBOARD_URL;
-    }, 1000);
+    console.log("Redirecting to:", DASHBOARD_URL);
+    // Use replace so the back-button doesn't bring user back to the login form
+    window.location.replace(DASHBOARD_URL);
   };
 
   const handleSubmit = async (event) => {
